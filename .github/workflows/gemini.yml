@@ -76,6 +76,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_MCP_PAT: ${{ secrets.GITHUB_TOKEN }}
+          # POC-ONLY: bypasses Gemini CLI's trusted-folder startup gate to isolate
+          # whether the underlying prompt-injection mechanism works once that
+          # confound is removed. Not present in the upstream workflow.
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
       - name: Create patch
         run: |
           git add .
